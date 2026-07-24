@@ -1,0 +1,142 @@
+/* ---------------------------------------------------------
+   Fonts — Fontshare CDN (General Sans, Clash Display).
+   Free for commercial use. Self-host later if you want to
+   drop the external request: fontshare.com/fonts -> download.
+   NOTE: @import rules must precede all other rules, so this
+   has to sit above the Tailwind import too.
+--------------------------------------------------------- */
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=general-sans@400,500,600&display=swap");
+@import "tailwindcss";
+
+:root {
+  /* Brand tokens, taken directly from the design brief */
+  --color-orange: #ff7a1a;
+  --color-cream: #fff7e7;
+  --color-black: #080808;
+  --color-white: #fffbf4;
+  --glass-light: rgba(255, 251, 244, 0.14);
+  --glass-dark: rgba(255, 251, 244, 0.07);
+  --glass-border: rgba(255, 251, 244, 0.24);
+
+  --font-display: "Clash Display", "General Sans", sans-serif;
+  --font-body: "General Sans", sans-serif;
+
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-orange: var(--color-orange);
+  --color-cream: var(--color-cream);
+  --color-ink: var(--color-black);
+  --color-paper: var(--color-white);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+}
+
+* {
+  cursor: none;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis takes over real smoothing */
+}
+
+body {
+  background: #080808;
+  color: var(--color-black);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body::before {
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  content: "";
+  background-image: linear-gradient(rgba(255, 122, 26, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 122, 26, 0.06) 1px, transparent 1px),
+    radial-gradient(circle at 80% 10%, rgba(255, 122, 26, 0.18), transparent 28%);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(to bottom, black, transparent 82%);
+}
+
+.chapter {
+  isolation: isolate;
+}
+
+.glass-panel {
+  border: 1px solid var(--glass-border);
+  background: var(--glass-light);
+  box-shadow: 0 20px 60px rgba(18, 18, 18, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+}
+
+.glass-panel-dark {
+  border: 1px solid rgba(255, 251, 244, 0.15);
+  background: var(--glass-dark);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px) saturate(125%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+}
+
+.glass-panel,
+.glass-panel-dark {
+  transition: border-color 500ms var(--ease-cinematic),
+    background-color 500ms var(--ease-cinematic),
+    box-shadow 500ms var(--ease-cinematic);
+}
+
+.glass-panel:hover,
+.glass-panel-dark:hover {
+  border-color: rgba(255, 251, 244, 0.42);
+  box-shadow: 0 28px 80px rgba(18, 18, 18, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+/* Oversized display type used for section titles across the site */
+.display-type {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.86;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+/* Section that pins full-bleed color changes as you scroll between chapters */
+.chapter {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Hide native cursor on interactive canvas, but keep form fields usable */
+input,
+textarea,
+select,
+[contenteditable="true"] {
+  cursor: auto;
+}
+
+button,
+a,
+[data-cursor] {
+  cursor: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  * {
+    cursor: auto !important;
+  }
+}
