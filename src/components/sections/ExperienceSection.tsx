@@ -16,9 +16,14 @@ const skills = [
   "Node",
   "Supabase",
   "Figma",
-  "After Effects",
-  "Premiere",
-  "Photoshop",
+  "Adobe After Effects",
+  "Adobe Premiere",
+  "Adobe Photoshop",
+  "CapCut",
+  "Adobe Illustrator",
+  "Davinci Resolve",
+  "Vmix",
+  "OBS Studio",
 ];
 
 export default function ExperienceSection() {

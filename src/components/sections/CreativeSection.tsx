@@ -5,6 +5,7 @@ import PerspectiveCarousel, {
   type PerspectiveCarouselItem,
 } from "@/components/ui/perspective-carousel";
 import { ImageCollage, type CollageImage } from "@/components/ui/image-collage";
+import InteractiveBook, { type BookPage } from "@/components/ui/interactive-book";
 
 const categories = ["Poster", "Feed", "Logo", "Book", "Spanduk", "Social Media"];
 
@@ -80,6 +81,74 @@ const feedImages: CollageImage[] = [
   },
 ];
 
+const bookPages: BookPage[] = [
+  {
+    title: "The 6 th ICELTICS 2026",
+    content: "A visual direction built around warmth, clarity, and a human rhythm.",
+    image: "/projects/01 Cover.png",
+  },
+  {
+    title: "",
+    content: "A launch story shaped into a bold, tactile sequence for the feed.",
+    image: "/projects/02.png",
+  },
+  {
+    title: "",
+    content: "Information design that makes a complex product feel direct and legible.",
+    image: "/projects/03.png",
+  },
+  {
+    title: "",
+    content: "Interface fragments, visual systems, and the details between the screens.",
+    image: "/projects/04.png",
+  },
+  {
+    title: "",
+    content: "A character-led identity with a little edge and plenty of texture.",
+    image: "/projects/05.png",
+  },
+  {
+    title: "",
+    content: "A visual system that balances the warmth of a human touch with the clarity of a digital product.",
+    image: "/projects/06.png",
+  },
+  {
+    title: "",
+    content: "A bold, tactile sequence for the feed, shaped around a launch story.",
+    image: "/projects/07.png",
+  },
+  {
+    title: "",
+    content: "Information design that makes a complex product feel direct and legible.",
+    image: "/projects/08.png",
+  },
+  {
+    title: "",
+    content: "Interface fragments, visual systems, and the details between the screens.",
+    image: "/projects/09.png",
+  },
+  {
+    title: "",
+    content: "A character-led identity with a little edge and plenty of texture.",
+    image: "/projects/10.png",
+  },
+  {
+    title: "",
+    content: "A visual system that balances the warmth of a human touch with the clarity of a digital product.",
+    image: "/projects/11.png",
+  },
+  {
+    title: "",
+    content: "A bold, tactile sequence for the feed, shaped around a launch story.",
+    image: "/projects/12.png",
+  },
+  {
+    title: "",
+    content: "A bold, tactile sequence for the feed, shaped around a launch story.",
+    image: "/projects/13 BACK.png",
+  }
+];
+
 export default function CreativeSection() {
   const [active, setActive] = useState<string | null>(null);
 
@@ -135,9 +204,15 @@ export default function CreativeSection() {
         </div>
       )}
 
+      {active === "Book" && (
+        <div className="glass-panel-dark relative mt-14 overflow-hidden rounded-[2px] text-paper">
+          <InteractiveBook pages={bookPages} />
+        </div>
+      )}
+
       {/* Other categories keep the editorial placeholder grid until their
           real collections are added. */}
-      {active && active !== "Poster" && active !== "Feed" && (
+      {active && active !== "Poster" && active !== "Feed" && active !== "Book" && (
         <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
             <div
