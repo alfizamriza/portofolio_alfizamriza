@@ -11,24 +11,24 @@ const categories = ["Poster", "Feed", "Logo", "Book", "Spanduk", "Social Media"]
 
 const posterItems: PerspectiveCarouselItem[] = [
   {
-    src: "/projects/sehati-placeholder.svg",
-    title: "Sehati campaign",
+    src: "/projects/WEBINAR.png",
+    title: "WEBINAR INTERNATIONAL",
   },
   {
-    src: "/projects/trj-placeholder.svg",
-    title: "TRJ launch poster",
+    src: "/projects/ICELTICS 2026.png",
+    title: "ICELTICS 2026",
   },
   {
-    src: "/projects/credit-placeholder.svg",
-    title: "Credit prediction",
+    src: "/projects/Jagoan Informatika.png",
+    title: "Jagoan Informatika",
   },
   {
-    src: "/projects/sehati-placeholder.svg",
-    title: "Digital product",
+    src: "/projects/Flyer TS.png",
+    title: "Flyer Ceramah",
   },
   {
-    src: "/projects/trj-placeholder.svg",
-    title: "Barbershop story",
+    src: "/projects/FEED Seminar.png",
+    title: "Seminar Nasional Infest XI",
   },
   {
     src: "/projects/credit-placeholder.svg",
