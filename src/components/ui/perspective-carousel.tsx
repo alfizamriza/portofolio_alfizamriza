@@ -18,6 +18,7 @@ export interface PerspectiveCarouselProps
   onActiveIndexChange?: (index: number) => void;
   loop?: boolean;
   slideWidth?: number;
+  slideHeight?: number; // tinggi tetap, lebar menyesuaikan rasio asli foto
   rotationStep?: number;
   inactiveScale?: number;
   transition?: Transition;
@@ -49,6 +50,7 @@ export function PerspectiveCarousel({
   onActiveIndexChange,
   loop = false,
   slideWidth = 200,
+  slideHeight = 320,
   rotationStep = 60,
   inactiveScale = 0.85,
   transition = defaultTransition,
@@ -142,16 +144,19 @@ export function PerspectiveCarousel({
                     type="button"
                     aria-label={`Show ${item.title}`}
                     aria-current={isActive ? "true" : undefined}
-                    className="aspect-[3/4] w-full cursor-pointer"
+                    className="flex w-full cursor-pointer items-center justify-center"
+                    style={{ height: slideHeight }}
                     onClick={() => selectSlide(index)}
                   >
+                    {/* Tinggi kartu tetap (slideHeight), lebar mengikuti rasio asli tiap foto — 
+                        supaya foto landscape & portrait sama-sama tampil utuh tanpa crop */}
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={item.src}
                       alt={item.alt ?? item.title}
                       draggable={false}
                       className={cn(
-                        "h-full w-full select-none rounded-lg object-cover shadow-xl",
+                        "h-full max-w-none select-none rounded-lg object-contain shadow-xl",
                         imageClassName
                       )}
                     />

@@ -14,12 +14,13 @@ type Reel = {
 };
 
 const reels: Reel[] = [
-  { label: "Motion Pembukaan Acara MTQ", image: "/projects/layer 19.png" },
-  { label: "Pelantikan Apindo", image: "/projects/layer 20.png" },
-  { label: "USK AWARDS", image: "/projects/layer 18.png" },
   { label: "LOOP EVENT", video: "/projects/upf-motion.mp4" },
   { label: "Loop Logo", video: "/projects/LOOP 64 TH.mp4" },
   { label: "OPening MTQ", video: "/projects/2. FIX.mp4" },
+  { label: "Motion Pembukaan Acara MTQ", image: "/projects/layer 19.png" },
+  { label: "Pelantikan Apindo", image: "/projects/layer 20.png" },
+  { label: "USK AWARDS", image: "/projects/layer 18.png" },
+
 ];
 
 export default function MotionSection() {

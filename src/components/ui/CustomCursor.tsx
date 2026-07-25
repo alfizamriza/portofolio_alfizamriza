@@ -69,13 +69,13 @@ export default function CustomCursor() {
   return (
     <div
       ref={cursorRef}
-      className={`pointer-events-none fixed left-0 top-0 z-[999] flex items-center justify-center rounded-full bg-ink text-paper shadow-[0_12px_34px_rgba(0,0,0,0.22)] transition-[height,width,opacity,background-color] duration-300 ease-out ${
+      className={`pointer-events-none fixed left-0 top-0 z-[999] flex items-center justify-center rounded-full bg-paper text-ink shadow-[0_12px_34px_rgba(0,0,0,0.22)] transition-[height,width,opacity,background-color] duration-300 ease-out ${
         label ? "h-16 w-16" : "h-3 w-3"
       } ${isVisible ? "opacity-100" : "opacity-0"}`}
       aria-hidden
     >
       {label && (
-        <span className="max-w-12 text-center font-body text-[10px] font-medium uppercase leading-tight tracking-wide">
+        <span className="max-w-12 text-center font-body text-[10px] font-semibold uppercase leading-tight tracking-wide">
           {label}
         </span>
       )}
